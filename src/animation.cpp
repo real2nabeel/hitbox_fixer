@@ -880,7 +880,12 @@ void EXT_FUNC HL_StudioSetupBones(model_t* pModel, float frame, int sequence, co
 		sequence = player_params[player].sequence;
 		frame = player_params[player].frame;
 		temp_angles = player_params[player].final_angles;
-		temp_origin = player_params[player].origin;
+		// Arabian Servers fix 6: stand the pose where the engine put this player for the shooter
+		// (its ping correction). player_params.origin belongs to the last acknowledged update, so a
+		// running player's hitboxes trailed the model on the shooter's screen by 17-36 ms.
+		temp_origin[0] = origin[0];
+		temp_origin[1] = origin[1];
+		temp_origin[2] = origin[2];
 		controller[0] = player_params[player].controller[0];
 		controller[1] = player_params[player].controller[1];
 		controller[2] = player_params[player].controller[2];
@@ -1149,7 +1154,12 @@ void EXT_FUNC CS_StudioSetupBones(model_t* pModel, float frame, int sequence, co
 		player = entId - 1;
 		sequence = player_params[player].sequence;
 		frame = player_params[player].frame;
-		temp_origin = player_params[player].origin;
+		// Arabian Servers fix 6: stand the pose where the engine put this player for the shooter
+		// (its ping correction). player_params.origin belongs to the last acknowledged update, so a
+		// running player's hitboxes trailed the model on the shooter's screen by 17-36 ms.
+		temp_origin[0] = origin[0];
+		temp_origin[1] = origin[1];
+		temp_origin[2] = origin[2];
 		temp_angles = player_params[player].final_angles;
 		controller[0] = player_params[player].controller[0];
 		controller[1] = player_params[player].controller[1];
